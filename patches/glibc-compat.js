@@ -153,6 +153,13 @@ os.networkInterfaces = function networkInterfaces() {
         options = {};
       }
       options = options || {};
+      const spawnEnv = options.env || process.env;
+      const fix = _tryFixShellCommand(command, spawnEnv);
+      if (fix) {
+        const newOptions = Object.assign({}, options, { shell: false });
+        if (fix.env) newOptions.env = fix.env;
+        return child_process.execFile(fix.file, fix.args, newOptions, callback);
+      }
       if (!options.shell) {
         options.shell = termuxSh;
       }
@@ -161,6 +168,13 @@ os.networkInterfaces = function networkInterfaces() {
 
     child_process.execSync = function execSync(command, options) {
       options = options || {};
+      const spawnEnv = options.env || process.env;
+      const fix = _tryFixShellCommand(command, spawnEnv);
+      if (fix) {
+        const newOptions = Object.assign({}, options, { shell: false });
+        if (fix.env) newOptions.env = fix.env;
+        return child_process.execFileSync(fix.file, fix.args, newOptions);
+      }
       if (!options.shell) {
         options.shell = termuxSh;
       }

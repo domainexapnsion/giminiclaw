@@ -1,0 +1,16 @@
+# Session Log - OpenClaw WhatsApp Message Deployment
+# Date: 2026-05-01
+
+## Mistakes & Learnings
+- MISTAKE: Attempted `openclaw send` which is an invalid subcommand.
+- LEARNING: Correct command is `openclaw message send` with `--target` and `--message`.
+- MISTAKE: Failed to specify `--channel whatsapp` when multiple channels (Telegram/WhatsApp) are configured.
+- LEARNING: Use `--channel whatsapp` to disambiguate.
+- ERROR: `ECONNREFUSED` on gateway port 18789 indicates the gateway service is offline.
+
+## Command Log
+- [2026-05-01 12:00] Initial command `openclaw send --to "919765180537@s.whatsapp.net" --text "System Update: Dizzy AI is online."` failed with `unknown command 'send'`.
+- [2026-05-01 12:05] `openclaw message send` dry run failed due to missing `--channel` and offline gateway.
+- [2026-05-01 12:10] User notified they are manually starting the gateway.
+- [2026-05-01 12:15] Gateway confirmed reachable (ws://127.0.0.1:18789). WhatsApp channel is OK.
+- [2026-05-01 12:16] Preparing to send message via WhatsApp.

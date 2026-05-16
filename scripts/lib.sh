@@ -120,17 +120,22 @@ validate_platform_name() {
 }
 
 # ── User confirmation prompt ──
-# Reads from /dev/tty so it works even in curl|bash mode.
+# Automated version for non-interactive setup
 ask_yn() {
     local prompt="$1"
-    local reply
-    if (echo -n "" > /dev/tty) 2>/dev/null; then
-        read -rp "$prompt [Y/n] " reply < /dev/tty
-    else
-        read -rp "$prompt [Y/n] " reply
-    fi
-    [[ "${reply:-}" =~ ^[Nn]$ ]] && return 1
-    return 0
+    case "$prompt" in
+        *"tmux"*) return 0 ;;
+        *"ttyd"*) return 0 ;;
+        *"dufs"*) return 0 ;;
+        *"android-tools"*) return 1 ;;
+        *"Chromium"*) return 0 ;;
+        *"code-server"*) return 1 ;;
+        *"OpenCode"*) return 1 ;;
+        *"Claude Code"*) return 0 ;;
+        *"Gemini CLI"*) return 0 ;;
+        *"Codex CLI"*) return 0 ;;
+        *) return 1 ;;
+    esac
 }
 
 # ── Load platform config.env ──
